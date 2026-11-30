@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#E9DFCD">
+<meta name="description" content="Menşe — otel mutfağının günlük menü ve standart reçete sistemi.">
+<title>Menşe</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='26' height='20' fill='%23FBF8F2' stroke='%239F2F26' stroke-width='1.5' stroke-dasharray='2 1.5'/%3E%3Crect x='7' y='12' width='18' height='8' rx='3' fill='%239F2F26'/%3E%3C/svg%3E">
+
+<!-- Yazı tipleri ve tasarım sistemi -->
+<link rel="stylesheet" href="varliklar/yazi/yazi.css">
+<link rel="stylesheet" href="stil/jeton.css">
+<link rel="stylesheet" href="stil/temel.css">
+<link rel="stylesheet" href="stil/bilesen.css">
+<!-- Ekranlar -->
+<link rel="stylesheet" href="stil/ekran-giris.css">
+<link rel="stylesheet" href="stil/ekran-bugun.css">
+<link rel="stylesheet" href="stil/ekran-hafta.css">
+<link rel="stylesheet" href="stil/ekran-receteler.css">
+<link rel="stylesheet" href="stil/ekran-recete.css">
+<link rel="stylesheet" href="stil/ekran-atlas.css">
+<link rel="stylesheet" href="stil/ekran-malzeme.css">
+<link rel="stylesheet" href="stil/ekran-arsiv.css">
+<link rel="stylesheet" href="stil/ekran-ayarlar.css">
+<link rel="stylesheet" href="stil/yazdir.css">
+</head>
+<body>
+<button type="button" class="atla" data-eylem="icerige-gec">İçeriğe geç</button>
+
+<div id="uygulama" class="kabuk" data-kabuk="yok">
+  <nav id="gezinme" class="gezinme" aria-label="Bölümler"></nav>
+  <main id="icerik" class="kabuk__icerik" tabindex="-1" aria-live="off"></main>
+</div>
+<div id="katman"></div>
+
+<noscript>
+  <p style="padding:32px;font:16px/24px 'Source Sans 3',sans-serif">Menşe'nin çalışması için tarayıcıda JavaScript açık olmalı.</p>
+</noscript>
+
+<!-- Veri (uygulamayla gelir; file:// üzerinde de çalışsın diye JS) -->
+<script src="varliklar/veri/kaynak.js"></script>
+<script src="varliklar/veri/harita.js"></script>
+<script src="varliklar/veri/yemekler.js"></script>
+<script src="varliklar/veri/malzemeler.js"></script>
+<script src="varliklar/veri/receteler.js"></script>
+<script src="varliklar/veri/fotograflar.js"></script>
+
+<!-- Çekirdek -->
+<script src="kod/cekirdek/yardimci.js"></script>
+<script src="kod/cekirdek/sha256.js"></script>
+<script src="kod/cekirdek/olay.js"></script>
+<script src="kod/cekirdek/veri.js"></script>
+<script src="kod/cekirdek/olcek.js"></script>
+<script src="kod/cekirdek/alerjen.js"></script>
+<script src="kod/cekirdek/malzeme-bolum.js"></script>
+<script src="kod/cekirdek/rota.js"></script>
+<script src="kod/cekirdek/depo.js"></script>
+<script src="kod/cekirdek/demo.js"></script>
+<script src="kod/cekirdek/yetki.js"></script>
+<script src="kod/cekirdek/senkron.js"></script>
+<script src="kod/cekirdek/yonlendir.js"></script>
+<script src="kod/cekirdek/excel.js"></script>
+<script src="kod/cekirdek/ses.js"></script>
+<script src="kod/cekirdek/yazdir.js"></script>
+
+<!-- Bileşenler -->
+<script src="kod/bilesen/ortak.js"></script>
+<script src="kod/bilesen/simge.js"></script>
+<script src="kod/bilesen/alerjen-simge.js"></script>
+<script src="kod/bilesen/pul.js"></script>
+<script src="kod/bilesen/rozet.js"></script>
+<script src="kod/bilesen/muhur.js"></script>
+<script src="kod/bilesen/harita.js"></script>
+<script src="kod/bilesen/sayac.js"></script>
+<script src="kod/bilesen/sayfa.js"></script>
+<script src="kod/bilesen/bildirim.js"></script>
+<script src="kod/bilesen/yemek-gorsel.js"></script>
+<script src="kod/bilesen/pin.js"></script>
+<script src="kod/bilesen/yer-tutucu.js"></script>
+
+<!-- Ekranlar (her biri Mense.ekran.<ad> olarak kaydolur) -->
+<script src="kod/ekran/giris.js"></script>
+<script src="kod/ekran/kurulum.js"></script>
+<script src="kod/ekran/bugun.js"></script>
+<script src="kod/ekran/il-secici.js"></script>
+<script src="kod/ekran/hafta.js"></script>
+<script src="kod/ekran/receteler.js"></script>
+<script src="kod/ekran/recete.js"></script>
+<script src="kod/ekran/recete-duzenle.js"></script>
+<script src="kod/ekran/atlas.js"></script>
+<script src="kod/ekran/malzeme.js"></script>
+<script src="kod/ekran/arsiv.js"></script>
+<script src="kod/ekran/ayarlar.js"></script>
+<script src="kod/ekran/yazdir.js"></script>
+
+<!-- Şef başlatıcı (en son) -->
+<script src="kod/uygulama.js"></script>
+</body>
+</html>
